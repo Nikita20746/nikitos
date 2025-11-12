@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppFlow - Zarządzaj Finansami</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Główny kolor: Fioletowy */
+            --primary-color: #6a11cb;
+            /* Delikatny gradient dla sekcji Hero */
+            --hero-gradient: linear-gradient(to right, #6a11cb, #2575fc);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333; /* Ciemniejszy tekst */
+        }
+
+        /* Sekcja nawigacji - Styl podstawowy */
+        .navbar {
+            transition: all 0.3s ease-in-out;
+            padding-top: 15px;
+            padding-bottom: 15px;
+            /* Dodatkowe miejsce dla stałej nawigacji */
+            min-height: 70px; 
+        }
+
+        /* Sekcja nawigacji - Styl po przewinięciu (dodany przez JS) */
+        .navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Styl linków w nawigacji */
+        .navbar .nav-link {
+            color: #333 !important;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .navbar.scrolled .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        /* Globalny styl dla przycisków */
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            border-radius: 10px; /* Zaokrąglone rogi */
+            padding: 10px 30px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #550a99; /* Ciemniejszy fiolet */
+            border-color: #550a99;
+            transform: translateY(-2px); /* Lekkie uniesienie */
+        }
+
+        .btn-secondary-custom {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            background-color: transparent;
+            border-radius: 10px;
+            padding: 10px 30px;
+            font-weight: 600;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .btn-secondary-custom:hover {
+            color: #fff;
+            background-color: var(--primary-color);
+        }
+
+        /* Sekcja Hero */
+        #hero {
+            background: var(--hero-gradient);
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        #hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+        }
+
+        /* Sekcja Funkcji (Features) */
+        #features {
+            padding: 80px 0;
+            background-color: #f8f9fa; /* Jasne tło */
+        }
+
+        #features .feature-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px; /* Zaokrąglone rogi */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+            height: 100%; /* Wyrównanie wysokości kolumn */
+        }
+
+        #features .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        #features .feature-box i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        #features .feature-box h3 {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Sekcja CTA */
+        #cta {
+            background: var(--primary-color);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        #cta h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        /* Stopka */
+        #footer {
+            background-color: #343a40; /* Ciemne tło */
+            color: #adb5bd;
+            padding: 40px 0;
+        }
+
+        #footer a {
+            color: #fff;
+            margin: 0 10px;
+            font-size: 1.25rem;
+            transition: color 0.3s;
+        }
+
+        #footer a:hover {
+            color: var(--primary-color);
+        }
+
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="56">
+
+    <nav id="mainNav" class="navbar navbar-expand-lg navbar-light fixed-top bg-white">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="#" style="color: var(--primary-color);">AppFlow</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Funkcje</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cta">Cennik</a> </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#footer">Kontakt</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="hero" class="d-flex align-items-center">
+        <div class="container">
+            <h1 class="display-3">Zarządzaj finansami w jednym miejscu</h1>
+            <p class="lead">Nasza aplikacja to rewolucja w zarządzaniu budżetem domowym i firmowym. Kontroluj wydatki, planuj oszczędności i osiągaj cele finansowe z łatwością.</p>
+            <div>
+                <a href="#" class="btn btn-primary-custom btn-lg me-3 mb-2">Pobierz Aplikację</a>
+                <a href="#" class="btn btn-secondary-custom btn-lg mb-2">Zobacz Demo</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="features">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Dlaczego warto nas wybrać?</h2>
+                <p class="lead text-muted">Trzy kluczowe powody, dla których AppFlow odmieni Twoje finanse.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <i class="bi bi-shield-lock-fill"></i>
+                        <h3>Pełne Bezpieczeństwo</h3>
+                        <p>Stosujemy najnowsze standardy szyfrowania, aby Twoje dane finansowe były zawsze w pełni bezpieczne. Twoja prywatność jest naszym priorytetem.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <h3>Intuicyjne Raporty</h3>
+                        <p>Generuj czytelne wykresy i raporty w czasie rzeczywistym. Zobacz, gdzie uciekają Twoje pieniądze i podejmij mądre decyzje.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <i class="bi bi-phone-vibration-fill"></i>
+                        <h3>Dostęp Mobilny</h3>
+                        <p>Korzystaj z aplikacji na dowolnym urządzeniu. Zarządzaj finansami w podróży, w pracy i w domu — bez żadnych ograniczeń.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta">
+        <div class="container">
+            <h2 class="mb-4">Gotowy, by zacząć?</h2>
+            <p class="lead mb-4">Dołącz do tysięcy zadowolonych użytkowników i przejmij kontrolę nad swoją przyszłością finansową już dziś.</p>
+            <a href="#" class="btn btn-light btn-lg btn-primary-custom" style="background-color: #fff; color: var(--primary-color);">Zarejestruj się za Darmo</a>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0">© 2025 AppFlow. Wszelkie prawa zastrzeżone.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.getElementById('mainNav');
+            const heroSection = document.getElementById('hero');
+            const heroHeight = heroSection.offsetHeight; // Wysokość sekcji Hero
+            
+            // Ustawienie początkowego stanu dla przezroczystości (nie jest wymagane w tym kodzie, bo jest białe, ale dobra praktyka)
+            // navbar.classList.add('bg-transparent'); 
+
+            window.addEventListener('scroll', function() {
+                // Dodaj klasę 'scrolled', gdy przewinięcie jest większe niż wysokość nawigacji
+                if (window.scrollY > 70) { 
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
